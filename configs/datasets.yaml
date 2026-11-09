@@ -1,0 +1,29 @@
+# Public test sets. `ptbr-bench prepare <name>` writes data/<name>/test.jsonl.
+# All runs cover the whole test set and measure WER and RTF in the same pass.
+
+lapsbm:
+  type: manifest
+  description: LapsBM 1.4 (UFPA), read speech, 35 speakers, 700 utterances, 0.9 h, 22.05 kHz
+  path: data/lapsbm/test.jsonl
+
+fleurs:
+  type: manifest
+  description: FLEURS pt_br test, read Wikipedia sentences, 919 utterances, 3.2 h, 16 kHz
+  path: data/fleurs/test.jsonl
+
+mls:
+  type: manifest
+  description: Multilingual LibriSpeech Portuguese test, audiobooks, 871 utterances, 3.7 h, 16 kHz
+  path: data/mls/test.jsonl
+
+cv:
+  type: manifest
+  description: Common Voice 21.0 pt test, crowd-sourced read speech, 9606 utterances, 12.8 h
+  path: data/cv/test.jsonl
+
+# A private set: hypotheses and per-utterance scores go to results/internal/ (git-ignored)
+# and only aggregated rows can be exported (`ptbr-bench export --summary-only`).
+# my-private-set:
+#   type: manifest
+#   internal: true
+#   path: /path/to/test.jsonl

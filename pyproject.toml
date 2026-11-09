@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ptbr-asr-bench"
+version = "0.2.0"
+description = "Brazilian Portuguese ASR benchmark: public test sets, one scoring normalization, WER and RTF"
+requires-python = ">=3.10"
+dependencies = [
+  "jiwer>=4.0",
+  "numpy",
+  "pandas>=2.0",
+  "scipy",
+  "pyyaml",
+  "tqdm",
+  "tabulate",
+  "num2words==0.5.14",
+  "soundfile>=0.12",
+]
+
+[project.optional-dependencies]
+faster-whisper = ["faster-whisper>=1.1"]
+hf-whisper = ["torch", "transformers>=4.45", "accelerate"]
+plot = ["matplotlib"]
+dev = ["pytest"]
+
+[project.scripts]
+ptbr-bench = "ptbr_asr_bench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,43 @@
+# Model registry. Run outputs are named <model>@<hardware-tag>.
+#
+# Your own model: write an adapter (subclass of ptbr_asr_bench.models.ASRModel) in a separate
+# package and reference it here or in your own config file:
+#
+# my-model:
+#   type: plugin
+#   class: my_package.adapters:MyModel
+#   any_option: value          # passed to the adapter as cfg
+
+# Whisper baselines through faster-whisper, language fixed to Portuguese.
+# cpu_threads and beam_size must be the same for every model run on a machine.
+whisper-small:
+  type: faster_whisper
+  model: small
+  device: cpu
+  compute_type: int8
+  language: pt
+  beam_size: 5
+
+whisper-medium:
+  type: faster_whisper
+  model: medium
+  device: cpu
+  compute_type: int8
+  language: pt
+  beam_size: 5
+
+whisper-large-v3:
+  type: faster_whisper
+  model: large-v3
+  device: cpu
+  compute_type: int8
+  language: pt
+  beam_size: 5
+
+whisper-large-v3-turbo:
+  type: faster_whisper
+  model: turbo
+  device: cpu
+  compute_type: int8
+  language: pt
+  beam_size: 5

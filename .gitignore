@@ -1,0 +1,14 @@
+# Never commit internal data or anything derived from it at utterance level
+results/internal/
+data/
+
+# Regenerable
+results/scores/
+
+# Python
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+build/
+dist/
