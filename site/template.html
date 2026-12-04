@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{SUBTITLE}}">
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>{{TITLE}}</h1>
+  <p class="authors">{{AUTHORS}}</p>
+  <p class="subtitle">{{SUBTITLE}}</p>
+  <div class="btn-row">
+    <a class="btn" href="{{REPO}}" target="_blank" rel="noopener">Code &amp; hypotheses</a>
+    <a class="btn" href="#downloads">Download results (CSV)</a>
+    <a class="btn" href="#protocol">Evaluation protocol</a>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="outline">
+  <div class="outline-hd">Contents</div>
+  <nav><ul>
+    <li><a href="#tldr">TL;DR</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#speed">Accuracy vs speed</a></li>
+    <li><a href="#errors">Error breakdown</a></li>
+    <li><a href="#testsets">Test sets</a></li>
+    <li><a href="#protocol">Evaluation protocol</a></li>
+    <li><a href="#reproduce">Reproduce</a></li>
+  </ul></nav>
+</aside>
+
+<main>
+
+<h2 class="tldr-hd" id="tldr">TL;DR</h2>
+<div class="overview" id="tldr-box">{{TLDR}}</div>
+<div class="kpis" id="kpis"></div>
+
+<section id="results">
+  <h2>Results</h2>
+  <p>Corpus word error rate (%) of every model on every test set: four public sets of read
+  speech and three private sets of telephone call-center speech. Lower is better; darker cells
+  are higher error. Hover a cell for the 95% confidence interval.</p>
+  <div class="table-scroll"><table class="data-table heat" id="heat-table"></table></div>
+  <p class="caption" id="heat-caption"></p>
+</section>
+
+<section id="speed">
+  <h2>Accuracy vs speed</h2>
+  <p>Each point is one model on the selected test set, or on the mean of a group of sets: corpus WER against its real-time factor
+  (processing time / audio duration, log scale), measured in the same run on the same CPU
+  server. Bottom-left is better.</p>
+  <div class="controls">
+    <div class="ctl" id="ds-tabs"><span class="ctl-label">Test set</span></div>
+  </div>
+  <div class="legend" id="scatter-legend"></div>
+  <div class="chart" id="scatter"></div>
+  <p class="caption" id="scatter-caption"></p>
+</section>
+
+<section id="errors">
+  <h2>Error breakdown</h2>
+  <p>Substitutions, deletions and insertions as a percentage of reference words (they add up
+  to the WER), and character error rate, for the test set selected above.</p>
+  <div class="table-scroll"><table class="data-table" id="err-table"></table></div>
+  <p class="caption">95% CI: bootstrap confidence interval of the WER, resampling the test set's
+  utterances. When the intervals of two models overlap, the difference between them on that
+  test set may not be meaningful. It is not computed for the means over several sets.</p>
+</section>
+
+<section id="testsets">
+  <h2>Test sets</h2>
+  <div class="table-scroll"><table class="data-table" id="ds-table"></table></div>
+  <div class="note" id="cc-note"></div>
+</section>
+
+<section id="protocol">
+  <h2>Evaluation protocol</h2>
+  <div class="table-scroll"><table class="data-table" id="setup-table">
+    <tbody>
+      <tr class="group-hdr"><th colspan="2">Scoring</th></tr>
+      <tr><td>Normalization</td><td class="prose">One function for every model and every test set, applied to hypotheses and references alike: known spaced acronyms collapsed, numbers, degrees, percentages and ordinals spelled out (pt_BR), lowercase, punctuation removed, hyphens turned into spaces (the references disagree on hyphens). Annotation tags such as <code>&lt;UNK&gt;</code> are removed from the references.</td></tr>
+      <tr><td>Corpus WER</td><td class="prose">Total edits / total reference words, with a 95% bootstrap confidence interval over utterances. Substitutions, deletions and insertions are reported separately; CER is the same at character level.</td></tr>
+      <tr><td>Failures</td><td class="prose">A failed utterance counts as an empty hypothesis. <span id="fail-note"></span></td></tr>
+      <tr class="group-hdr"><th colspan="2">Speed</th></tr>
+      <tr><td>RTF</td><td class="prose">Total processing time / total audio duration, measured around the model's transcription call only, batch size 1, after a short warm-up, over the whole test set in the same run as the WER.</td></tr>
+      <tr><td>Machine</td><td class="prose">One CPU server: Intel Xeon Platinum 8259CL at 2.5 GHz, 4 physical cores (8 threads), 32 GB of memory, no GPU. Every model runs inside a container, one run at a time, with 4 threads.</td></tr>
+      <tr><td>Libraries</td><td class="prose">faster-whisper 1.2.1 (CTranslate2 4.8.5, int8) for Whisper; sherpa-onnx 1.13.8 (onnxruntime 1.31.1) for Saga and Hermes; CPqD ASR Server 3.6.0 for the legacy models.</td></tr>
+      <tr><td>Served models</td><td class="prose">The legacy CPqD models run behind the CPqD ASR Server in another container on the same host; their RTF includes the WebSocket protocol and the local network, and one server session decodes on a single core. Their speed is therefore not directly comparable with the in-process models.</td></tr>
+      <tr class="group-hdr"><th colspan="2">Models</th></tr>
+      <tr><td>CPqD models</td><td class="prose">Proprietary models, evaluated through the same harness with an adapter. Saga and Hermes are previews of the new models; General and Call Center are the current production models. Their per-utterance hypotheses on the public test sets are released.</td></tr>
+      <tr><td>CPqD General (legacy)</td><td class="prose">CPqD ASR Server 3.6.0 with acoustic model <code>am-ptbr-8k-general</code> v8.2 and language model <code>slm-ptbr-general</code> v4.0. The acoustic model is 8 kHz, so all test audio is downsampled to 8 kHz for it.</td></tr>
+      <tr><td>CPqD Call Center (legacy)</td><td class="prose">CPqD ASR Server 3.6.0 with acoustic model <code>am-ptbr-8k</code> v1.0.3 and language model <code>slm-ptbr-callcenter-small</code> v1. 8 kHz acoustic model, test audio downsampled to 8 kHz.</td></tr>
+      <tr><td>Whisper</td><td class="prose">faster-whisper on CPU (int8), language fixed to Portuguese, beam size 5.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="reproduce">
+  <h2>Reproduce</h2>
+  <p>Everything on this page is generated from the repository: references, every model's
+  per-utterance hypothesis and timing on the public sets, and the scoring code.</p>
+<pre>git clone {{REPO}}.git &amp;&amp; cd ptbr-asr-bench
+pip install -e ".[faster-whisper,dev]"
+ptbr-bench prepare fleurs                                   # and lapsbm, mls, cv
+ptbr-bench score --dataset fleurs                           # rescore the published hypotheses
+ptbr-bench run --model whisper-large-v3 --dataset fleurs --hardware-tag my-cpu
+python scripts/build_site.py                                # rebuild this page</pre>
+  <h3 id="downloads">Downloads</h3>
+  <div class="filelist" id="downloads-list"></div>
+</section>
+
+<footer>
+  Test sets: LapsBM (LaPS/FalaBrasil, UFPA), FLEURS (Conneau et al., 2022), Multilingual
+  LibriSpeech (Pratap et al., 2020) and Common Voice (Mozilla Foundation), each under its own license.
+  Page built {{BUILT}} from <a href="{{REPO}}" target="_blank" rel="noopener">ptbr-asr-bench</a>.
+</footer>
+
+</main>
+</div>
+</div>
+
+<script id="bench-data" type="application/json">{{DATA}}</script>
+<script>
+{{JS}}
+</script>
+</body>
+</html>

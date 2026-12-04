@@ -1,0 +1,6 @@
+{
+  "model": "cpqd-general",
+  "dataset": "cv",
+  "hardware_tag": "cpu-4t-ws",
+  "source": "CPqD ASR Server (RTF includes protocol and local network)"
+}

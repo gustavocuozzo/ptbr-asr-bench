@@ -21,7 +21,7 @@ every model on the same public test sets, the same text normalization and the sa
 | `lapsbm` | [LapsBM 1.4](https://huggingface.co/datasets/falabrasil/lapsbm) (UFPA/FalaBrasil) | read, 35 speakers, uncontrolled rooms | 700 | 0.90 | 22.05 kHz | MIT |
 | `fleurs` | [FLEURS](https://huggingface.co/datasets/google/fleurs) `pt_br` test | read Wikipedia sentences | 919 | 3.24 | 16 kHz | CC BY 4.0 |
 | `mls` | [Multilingual LibriSpeech](https://www.openslr.org/94/) Portuguese test | audiobooks | 871 | 3.74 | 16 kHz | CC BY 4.0 |
-| `cv` | [Common Voice 21.0](https://datacollective.mozillafoundation.org/) `pt` test | crowd-sourced read sentences | 9,606 | 12.83 | mp3 | CC0 |
+| `cv` | [Common Voice 21.0](https://datacollective.mozillafoundation.org/) `pt` test | crowd-sourced read sentences | 9,605 | 12.83 | mp3 | CC0 |
 | `callcenter-a`, `-b`, `-c` | private | telephone, spontaneous | 946 / 1,861 / 2,570 | 0.63 / 1.35 / 1.79 | 8 kHz | private, aggregated rows only |
 
 ```bash
@@ -64,9 +64,11 @@ already spelled out. Utterance ids are the original file names with a dataset pr
 
 RTF is comparable only between runs on the same machine with the same settings. Runs are
 named `<model>@<hardware-tag>` and the tag goes into every table. For the published CPU
-results, all models run on one server, inside containers, with the same number of threads
-per model. Models served over the network (a speech server in another container on the same
-host) include the protocol and the local network in their RTF; the tables mark them.
+results, all models run on one server, inside containers, one run at a time: an Intel Xeon
+Platinum 8259CL at 2.5 GHz with 4 physical cores (8 threads) and 32 GB of memory, no GPU,
+4 threads per model. Models served over the network (a speech server in another container
+on the same host) include the protocol and the local network in their RTF; the tables mark
+them.
 
 ## Quick start
 

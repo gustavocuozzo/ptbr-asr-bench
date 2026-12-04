@@ -12,3 +12,6 @@ __pycache__/
 .pytest_cache/
 build/
 dist/
+
+# Results page: built and deployed by .github/workflows/pages.yml
+docs/

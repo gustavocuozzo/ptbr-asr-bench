@@ -1,0 +1,6 @@
+dataset,model,hardware,group,n,failed,hours,wer,wer_ci_lo,wer_ci_hi,sub,del,ins,cer,rtf
+callcenter-c,cpqd-callcenter@cpu-4t-ws,cpu-4t-ws,ALL,2570,0,1.7942,25.6524,24.6383,26.6686,14.1844,7.2210,4.2470,15.4951,0.2097
+callcenter-c,cpqd-general@cpu-4t-ws,cpu-4t-ws,ALL,2570,0,1.7942,27.6884,26.7149,28.7989,15.9337,7.4056,4.3491,16.3225,0.1379
+callcenter-c,hermes-preview@cpu-4t,cpu-4t,ALL,2570,0,1.7942,15.6373,14.8660,16.4995,7.9304,3.6153,4.0915,9.5378,0.1045
+callcenter-c,saga-preview@cpu-4t,cpu-4t,ALL,2570,0,1.7942,14.0046,13.2461,14.8276,6.2637,4.1353,3.6056,8.7324,0.0523
+callcenter-c,whisper-large-v3@cpu-4t,cpu-4t,ALL,2570,0,1.7942,30.7547,29.6388,31.9675,15.3749,10.5593,4.8204,19.6823,3.2373

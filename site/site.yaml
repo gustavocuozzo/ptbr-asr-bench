@@ -1,0 +1,45 @@
+# Content and model metadata for the results page (docs/index.html).
+# Build: python scripts/build_site.py   (reads results/tables/, writes docs/)
+
+title: "Brazilian Portuguese ASR benchmark"
+subtitle: "Accuracy (WER) and speed (RTF) of CPqD speech recognition models and Whisper on public test sets and private call-center speech, with one normalization and one machine"
+authors: "CPqD"
+repo_url: "https://github.com/gustavocuozzo/ptbr-asr-bench"
+
+# One or two sentences, written by hand once the results are reviewed. HTML allowed.
+# Empty: the page shows a neutral note instead.
+tldr: "CPqD Saga (preview) has the lowest WER on five of the seven test sets and is the fastest model on all of them (RTF 0.03 to 0.06 on 4 CPU threads). Whisper large-v3 leads on FLEURS and CPqD Hermes (preview) on call center B; on call-center speech both preview models roughly halve the WER of the legacy models and of Whisper."
+
+# Hardware tags (the part after '@' in run names) -> how the page names them.
+hardware:
+  cpu-4t: "Intel Xeon Platinum 8259CL, 4 cores, 32 GB; 4 threads per model"
+  cpu-4t-ws: "Intel Xeon Platinum 8259CL, 4 cores, 32 GB; CPqD ASR Server over WebSocket (includes the protocol)"
+
+# Groups, in display order. Colors are fixed per group (validated categorical slots).
+groups:
+  cpqd: "CPqD models"
+  open: "Open models"
+
+# Public labels (run name before '@') -> display name, group.
+# Runs that are not listed default to group cpqd, named by their label.
+models:
+  saga-preview:     {name: "CPqD Saga (preview)", group: cpqd}
+  hermes-preview:   {name: "CPqD Hermes (preview)", group: cpqd}
+  cpqd-general:     {name: "CPqD General v4.0, ASR Server 3.6.0 (legacy)", group: cpqd}
+  cpqd-callcenter:  {name: "CPqD Call Center small v1, ASR Server 3.6.0 (legacy)", group: cpqd}
+  whisper-large-v3: {name: "Whisper large-v3", group: open}
+  whisper-large-v3-turbo: {name: "Whisper large-v3 turbo", group: open}
+  whisper-medium:   {name: "Whisper medium", group: open}
+  whisper-small:    {name: "Whisper small", group: open}
+
+# Test sets, in display order. `private: true` sets publish aggregated rows only.
+datasets:
+  lapsbm:       {name: "LapsBM", style: "read, 35 speakers", rate: "22.05 kHz"}
+  fleurs:       {name: "FLEURS", style: "read Wikipedia sentences", rate: "16 kHz"}
+  mls:          {name: "MLS", style: "audiobooks", rate: "16 kHz"}
+  cv:           {name: "Common Voice 21", style: "crowd-sourced read sentences", rate: "mp3"}
+  callcenter-a: {name: "Call center A", style: "telephone, spontaneous", rate: "8 kHz", private: true}
+  callcenter-b: {name: "Call center B", style: "telephone, spontaneous", rate: "8 kHz", private: true}
+  callcenter-c: {name: "Call center C", style: "telephone, spontaneous", rate: "8 kHz", private: true}
+
+callcenter_description: "Three internal CPqD test sets of real customer-service phone calls (8 kHz telephony audio, spontaneous speech). They are not distributed: only aggregated numbers are published, and audio, transcripts and hypotheses stay private."
