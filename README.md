@@ -3,6 +3,8 @@
 Benchmark for Brazilian Portuguese speech recognition: accuracy (WER) and speed (RTF) of
 every model on the same public test sets, the same text normalization and the same machine.
 
+**Results: https://gustavocuozzo.github.io/ptbr-asr-bench/**
+
 * **Public test sets**: LapsBM, FLEURS, Multilingual LibriSpeech and Common Voice 21.0, each
   with a script that downloads the original release and writes the references.
 * **One normalization** for every model and every test set, applied to hypotheses and
